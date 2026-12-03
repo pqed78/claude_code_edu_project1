@@ -1,0 +1,17 @@
+{
+  "project": "claude_code_edu_project1",
+  "phase": "0-mvp",
+  "steps": [
+    { "step": 0, "name": "project-setup", "status": "pending" },
+    { "step": 1, "name": "csv-parsing", "status": "pending" },
+    { "step": 2, "name": "analysis-core", "status": "pending" },
+    { "step": 3, "name": "claude-service", "status": "pending" },
+    { "step": 4, "name": "supabase-schema", "status": "pending" },
+    { "step": 5, "name": "auth-flow", "status": "pending" },
+    { "step": 6, "name": "landing-page", "status": "pending" },
+    { "step": 7, "name": "analyze-api", "status": "pending" },
+    { "step": 8, "name": "dashboard-ui", "status": "pending" },
+    { "step": 9, "name": "polar-billing", "status": "pending" },
+    { "step": 10, "name": "deploy-config", "status": "pending" }
+  ]
+}
