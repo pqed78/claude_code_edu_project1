@@ -7,7 +7,7 @@
 - `/docs/PRD.md` (핵심 기능, 디자인)
 - `/docs/UI_GUIDE.md` (색상, 컴포넌트, 레이아웃, 안티패턴 — 반드시 지킬 것)
 - `/docs/ARCHITECTURE.md`
-- `/src/lib/config.ts` (`FREE_ANALYSIS_LIMIT`, `MONTHLY_PRICE_LABEL`)
+- `/src/lib/config.ts` (`FREE_ANALYSIS_LIMIT`, `SUBSCRIBER_MONTHLY_LIMIT`, `MONTHLY_PRICE_LABEL`)
 - `/src/services/supabase/server.ts`
 - `/src/app/page.tsx`, `/src/app/layout.tsx`
 - `/scripts/hooks/tdd-guard.sh`
@@ -30,10 +30,10 @@ TDD 훅 규칙: 컴포넌트마다 같은 폴더에 `<이름>.test.tsx`를 먼�
 - `Hero`: 한 줄 가치 제안(예: "카드 명세서 CSV를 올리면, 돈이 어디로 가는지 바로 보여 드립니다"), 보조 설명 1~2줄, CTA 버튼. 좌측 정렬.
 - `Features`: 분석 4가지(카테고리별 지출, 월별 추이, 정기결제·구독 찾기, AI 요약과 절약 제안)를 짧은 설명과 함께.
 - `HowItWorks`: 3단계(은행·카드사 사이트에서 CSV 내려받기 → 업로드 → 결과 확인).
-- `Pricing` (`id="pricing"`): 무료(분석 `FREE_ANALYSIS_LIMIT`회)와 월 구독(`MONTHLY_PRICE_LABEL`/월, 분석 무제한) 두 칸. 구독은 달러 결제이며 해외결제 가능한 카드가 필요하다고 작게 적는다. 이 step에서 구독 CTA는 로그인 여부에 따라 `/login` 또는 `/dashboard`로 보낸다(실제 결제 연결은 step 9).
+- `Pricing` (`id="pricing"`): 무료(분석 `FREE_ANALYSIS_LIMIT`회)와 월 구독(`MONTHLY_PRICE_LABEL`/월, 한 달에 분석 `SUBSCRIBER_MONTHLY_LIMIT`회) 두 칸. "무제한"이라고 쓰지 마라. 구독은 달러 결제이며 해외결제 가능한 카드가 필요하다고 작게 적는다. 이 step에서 구독 CTA는 로그인 여부에 따라 `/login` 또는 `/dashboard`로 보낸다(실제 결제 연결은 step 9).
 - `PrivacyNote`: 데이터 처리를 사실대로 안내한다 — 원본 CSV와 분석 결과를 계정에 저장하고 본인만 볼 수 있으며, 언제든 삭제할 수 있다. 분석을 위해 거래 정보 일부가 Claude API로 전송된다.
 - `Footer`: 서비스 이름, 저작권 한 줄.
-- 테스트: 주요 문구가 렌더링되는지, CTA의 `href`가 props대로인지, 가격·무료 횟수가 config 값과 일치하는지 확인한다.
+- 테스트: 주요 문구가 렌더링되는지, CTA의 `href`가 props대로인지, 가격·무료 횟수·구독 월 횟수가 config 값과 일치하는지 확인한다.
 
 ### 3. 스타일
 - UI_GUIDE의 값만 쓴다: 페이지 `#0a0a0a`, 카드 `#141414` + `border-neutral-800`, Primary 버튼 emerald, `max-w-5xl`, 좌측 정렬, 섹션 간 `space-y-10` 이상.

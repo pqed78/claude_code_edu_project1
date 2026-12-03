@@ -62,7 +62,7 @@ analyze(txs: CategorizedTransaction[]): AnalysisResult   // 위 네 개 조합
 - **summarizeByCategory**: 지출만 대상으로 한다. 합계 내림차순 정렬. `share = total / 전체 지출`. 전체 지출이 0 이하면 share는 0. 합계가 0 이하인 카테고리는 제외한다.
 - **monthlyTrend**: 오름차순. 첫 달과 마지막 달 사이에 거래가 없는 달도 0으로 채운다.
 - **detectRecurring** (지출만)
-  - 가맹점 키: 소문자화, 공백 정리, 끝의 숫자·지점 표기(예: `" 2"`, `"(강남점)"`) 제거.
+  - 가맹점 키: 앞뒤 공백 제거, 연속 공백을 하나로, 소문자화. 지점명 제거 같은 추가 정규화는 하지 않는다(MVP).
   - 같은 키로 2회 이상 결제되고, 연속 결제 간격이 모두 25~35일이며, 금액이 중앙값의 ±10% 안이면 정기결제다.
   - 금액 내림차순 정렬. `averageAmount`, `averageIntervalDays`는 반올림한 정수.
 - 금액은 모두 정수 연산이다. 평균만 `Math.round`로 정수화한다.

@@ -46,7 +46,7 @@
 | 지출 | #e5e5e5 (neutral-200, 지출은 기본값이라 무채색) |
 | 경고·오류·초과 | #ef4444 |
 | 중립·기타 | #525252 |
-| 카테고리 차트 | neutral 계열 명도 단계(#e5e5e5 → #404040) + 최대 지출 카테고리만 emerald-500 |
+| 카테고리 막대 | 기본 bg-neutral-600, 최대 지출 카테고리만 bg-emerald-500 |
 
 ## 컴포넌트
 ### 카드
@@ -72,6 +72,16 @@ Danger(삭제): text-red-400 hover:text-red-300
 ```
 rounded-md bg-neutral-900 border border-neutral-800 px-4 py-3 text-neutral-200 focus:border-neutral-600
 ```
+
+### 막대 (차트 대신, 라이브러리 없이)
+```
+행:   grid grid-cols-[8rem_1fr_7rem] items-center gap-3 text-sm
+라벨: text-neutral-300
+트랙: h-2 bg-neutral-900 rounded-sm
+막대: h-2 rounded-sm (style={{ width: `${percent}%` }})
+값:   text-right tabular-nums text-neutral-300
+```
+월별 추이는 달마다 수입 막대(#22c55e)와 지출 막대(#e5e5e5)를 한 줄씩 보여준다. 막대 너비는 표시 기간 최댓값 대비 %다.
 
 ### 표 (거래·구독 목록)
 ```

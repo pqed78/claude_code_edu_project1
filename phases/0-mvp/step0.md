@@ -20,7 +20,7 @@ Next.js 앱의 뼈대와 테스트·린트 환경을 만든다. 기능은 만들
 
 1. **Next.js 15 앱 구성** (저장소 루트에)
    - App Router, TypeScript strict, Tailwind CSS, ESLint, `src/` 디렉토리, import 별칭 `@/*` → `src/*`.
-   - `next`는 15.x로 고정한다(`"next": "^15"`).
+   - `next`는 15.x 중 15.2.3 이상으로 설치한다(`"next": "^15.2.3"`). 이유: 15.2.3 미만에는 미들웨어 인증 우회 취약점(CVE-2025-29927)이 있다.
    - 저장소 루트에는 이미 파일이 있다. `create-next-app`이 거부하면 임시 디렉토리에서 만든 뒤 필요한 파일만 옮기거나, 직접 구성하라. 방법은 재량이다.
 2. **package.json 스크립트**
    - `dev`, `build`, `start`
@@ -36,7 +36,8 @@ Next.js 앱의 뼈대와 테스트·린트 환경을 만든다. 기능은 만들
    - create-next-app 기본 예제 마크업, 이미지, 그라데이션 스타일은 지운다.
 5. **상수 파일** — 테스트 먼저(`src/lib/config.test.ts`), 그다음 `src/lib/config.ts`:
    ```ts
-   export const FREE_ANALYSIS_LIMIT = 3;
+   export const FREE_ANALYSIS_LIMIT = 3;          // 무료: 전체 기간 3회
+   export const SUBSCRIBER_MONTHLY_LIMIT = 30;    // 구독자: 이번 달(달력 기준) 30회
    export const MAX_FILE_BYTES = 2 * 1024 * 1024;
    export const MAX_ROWS = 5000;
    export const CLAUDE_MODEL = "claude-opus-5-5";
@@ -80,7 +81,7 @@ npm run test    # 테스트 통과 (config.test.ts 포함)
 ## 금지사항
 
 - `CLAUDE.md`, `docs/`, `scripts/`, `phases/`, `.claude/`의 기존 파일을 지우거나 덮어쓰지 마라. 이유: 하네스 가드레일과 실행 스크립트다.
-- Supabase, Anthropic, Polar, Recharts 패키지를 지금 설치하지 마라. 이유: 각자 해당 step에서 설치한다.
+- Supabase, Anthropic, Polar 패키지를 지금 설치하지 마라. 이유: 각자 해당 step에서 설치한다.
 - 랜딩·로그인·대시보드 화면을 만들지 마라. 이유: 이후 step의 범위다.
 - `.env` 파일에 실제 값을 쓰거나 커밋하지 마라. 이유: 비밀값 유출.
 - 기존 테스트를 깨뜨리지 마라
